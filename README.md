@@ -1,3 +1,4 @@
+![USERMITE CODEX](assets/usermite-codex-banner.png)
 USERMITE CODEX
 
 USER FIRST. Technology serves people.
