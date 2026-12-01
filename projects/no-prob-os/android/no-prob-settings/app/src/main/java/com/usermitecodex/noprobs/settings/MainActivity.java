@@ -495,7 +495,7 @@ public final class MainActivity extends Activity {
     private String deviceInfo() {
         String abi = Build.SUPPORTED_ABIS.length > 0
                 ? Build.SUPPORTED_ABIS[0]
-                : t(43);
+                : t(44);
 
         return t(27) + ": " + Build.MANUFACTURER + "\n" +
                 t(28) + ": " + Build.MODEL + "\n" +
@@ -541,6 +541,32 @@ public final class MainActivity extends Activity {
                 t(40) + ": " + formatBytes(total - free);
     }
 
+    private String formatBytes(long bytes) {
+        if (bytes < 0) {
+            bytes = 0;
+        }
+
+        double value = bytes;
+        String unit = "B";
+
+        if (value >= 1024) {
+            value /= 1024;
+            unit = "KB";
+        }
+
+        if (value >= 1024) {
+            value /= 1024;
+            unit = "MB";
+        }
+
+        if (value >= 1024) {
+            value /= 1024;
+            unit = "GB";
+        }
+
+        return String.format(Locale.US, "%.2f %s", value, unit);
+    }
+
     private String batteryInfo() {
         Intent battery = registerReceiver(
                 null,
@@ -548,7 +574,7 @@ public final class MainActivity extends Activity {
         );
 
         if (battery == null) {
-            return t(43);
+            return t(44);
         }
 
         int level = battery.getIntExtra(
@@ -560,21 +586,4 @@ public final class MainActivity extends Activity {
         );
 
         int temperature = battery.getIntExtra(
-                BatteryManager.EXTRA_TEMPERATURE, -1
-        );
-
-        int health = battery.getIntExtra(
-                BatteryManager.EXTRA_HEALTH, 0
-        );
-
-        String status =
-                health == BatteryManager.BATTERY_HEALTH_GOOD
-                        ? t(70)
-                        : t(43);
-
-        return t(41) + ": " +
-                (level >= 0
-                        ? (level * 100 / Math.max(scale, 1)) + "%"
-                        : t(43)) +
-                "\n" + t(42) + ": " +
-            
+                B
