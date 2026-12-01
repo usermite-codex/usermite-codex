@@ -1,0 +1,50 @@
+
+name: USERMITE CODEX — Project Bootstrap
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create project structure
+        run: |
+          mkdir -p projects/no-prob-os
+          mkdir -p projects/gdoor
+          mkdir -p projects/username-vpn
+
+          cat > projects/README.md <<'EOF'
+          # USERMITE CODEX — Projects
+
+          Main project directory.
+
+          - no-prob-os/ — NO PROB OS
+          - gdoor/ — GDOOR
+          - username-vpn/ — Username VPN
+
+          USER FIRST. Technology serves people.
+          EOF
+
+          touch projects/no-prob-os/.gitkeep
+          touch projects/gdoor/.gitkeep
+          touch projects/username-vpn/.gitkeep
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Initialize USERMITE CODEX project structure"
+          git push
+          
