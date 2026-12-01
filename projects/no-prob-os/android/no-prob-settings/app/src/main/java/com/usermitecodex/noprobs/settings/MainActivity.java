@@ -90,7 +90,9 @@ public final class MainActivity extends Activity {
          "Hardwareplattform und Speicherinformationen","Sprache und Darstellung","Geräte- und Speicherinformationen"}
     };
 
-    private String t(int i) { return words[lang][i]; }
+    private String t(int i) {
+        return words[lang][i];
+    }
 
     private int dp(float v) {
         return (int)(v * getResources().getDisplayMetrics().density + 0.5f);
@@ -101,8 +103,14 @@ public final class MainActivity extends Activity {
         v.setText(s);
         v.setTextSize(size);
         v.setTextColor(color);
-        if (bold) v.setTypeface(android.graphics.Typeface.DEFAULT,
-                android.graphics.Typeface.BOLD);
+
+        if (bold) {
+            v.setTypeface(
+                    android.graphics.Typeface.DEFAULT,
+                    android.graphics.Typeface.BOLD
+            );
+        }
+
         return v;
     }
 
@@ -114,11 +122,17 @@ public final class MainActivity extends Activity {
         return l;
     }
 
-    private void card(LinearLayout parent, String title, String subtitle, Runnable click) {
+    private void card(
+            LinearLayout parent,
+            String title,
+            String subtitle,
+            Runnable click
+    ) {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
         c.setPadding(dp(17), dp(15), dp(17), dp(15));
         c.setBackgroundColor(CARD);
+
         c.addView(label(title, 16, 0xFFFFFFFF, true));
 
         if (subtitle != null && !subtitle.isEmpty()) {
@@ -133,16 +147,21 @@ public final class MainActivity extends Activity {
             c.setOnClickListener(v -> click.run());
         }
 
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
-        p.bottomMargin = dp(10);
-        parent.addView(c, p);
+        LinearLayout.LayoutParams params =
+                new LinearLayout.LayoutParams(-1, -2);
+        params.bottomMargin = dp(10);
+
+        parent.addView(c, params);
     }
 
     private void showPage(LinearLayout content) {
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         scroll.setBackgroundColor(BG);
-        scroll.addView(content, new ScrollView.LayoutParams(-1, -2));
+        scroll.addView(
+                content,
+                new ScrollView.LayoutParams(-1, -2)
+        );
         setContentView(scroll);
     }
 
@@ -154,84 +173,175 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void toast(String s) {
-        Toast.makeText(this, s, Toast.LENGTH_SHORT).show();
+    private void toast(String message) {
+        Toast.makeText(
+                this,
+                message,
+                Toast.LENGTH_SHORT
+        ).show();
     }
 
     private void showHome() {
         inSection = false;
+
         LinearLayout p = root();
 
         p.addView(label(t(0), 30, 0xFFFFFFFF, true));
         p.addView(label(t(1), 13, MUTED, true));
 
-        TextView version = label(t(54), 11, MUTED, false);
+        TextView version = label(t(53), 11, MUTED, false);
         version.setPadding(0, dp(8), 0, dp(22));
         p.addView(version);
 
-        String[] subs = {
-            t(72), t(73), t(74), t(75), t(76), t(77)
+        String[] subtitles = {
+                t(72),
+                t(73),
+                t(74),
+                t(75),
+                t(76),
+                t(77)
         };
 
         for (int i = 0; i < 6; i++) {
-            final int n = i;
-            card(p, t(2 + i), subs[i], () -> showSection(n));
+            final int section = i;
+            card(
+                    p,
+                    t(2 + i),
+                    subtitles[i],
+                    () -> showSection(section)
+            );
         }
 
-        TextView foot = label(t(53), 10, MUTED, true);
-        foot.setGravity(Gravity.CENTER);
-        p.addView(foot);
+        TextView footer = label(t(52), 10, MUTED, true);
+        footer.setGravity(Gravity.CENTER);
+        p.addView(footer);
+
         showPage(p);
     }
 
     private void backHeader(LinearLayout p) {
-        TextView b = label("‹  " + t(24), 14, 0xFFFFFFFF, true);
-        b.setPadding(0, 0, 0, dp(22));
-        b.setOnClickListener(v -> showHome());
-        p.addView(b);
+        TextView back = label(
+                "‹  " + t(24),
+                14,
+                0xFFFFFFFF,
+                true
+        );
+
+        back.setPadding(0, 0, 0, dp(22));
+        back.setOnClickListener(v -> showHome());
+        p.addView(back);
     }
 
     private void showSection(int n) {
         inSection = true;
+
         LinearLayout p = root();
         backHeader(p);
 
         p.addView(label(t(1), 12, MUTED, true));
-        TextView h = label(t(2 + n), 25, 0xFFFFFFFF, true);
-        h.setPadding(0, dp(9), 0, dp(20));
-        p.addView(h);
+
+        TextView heading = label(
+                t(2 + n),
+                25,
+                0xFFFFFFFF,
+                true
+        );
+
+        heading.setPadding(0, dp(9), 0, dp(20));
+        p.addView(heading);
 
         if (n == 0) {
-            card(p, t(8), t(55), () -> openSettings(Settings.ACTION_WIFI_SETTINGS));
-            card(p, t(9), t(56), () -> openSettings(Settings.ACTION_BLUETOOTH_SETTINGS));
-            card(p, t(10), t(58), () -> openSettings(Settings.ACTION_WIRELESS_SETTINGS));
-            card(p, t(11), t(57), () -> openSettings(Settings.ACTION_VPN_SETTINGS));
-            card(p, t(12), t(59), () -> openSettings(Settings.ACTION_WIRELESS_SETTINGS));
+            card(
+                    p, t(8), t(55),
+                    () -> openSettings(Settings.ACTION_WIFI_SETTINGS)
+            );
+
+            card(
+                    p, t(9), t(56),
+                    () -> openSettings(Settings.ACTION_BLUETOOTH_SETTINGS)
+            );
+
+            card(
+                    p, t(10), t(58),
+                    () -> openSettings(Settings.ACTION_WIRELESS_SETTINGS)
+            );
+
+            card(
+                    p, t(11), t(57),
+                    () -> openSettings(Settings.ACTION_VPN_SETTINGS)
+            );
+
+            card(
+                    p, t(12), t(59),
+                    () -> openSettings(Settings.ACTION_WIRELESS_SETTINGS)
+            );
+
         } else if (n == 1) {
-            card(p, t(13), t(49), this::brightnessDialog);
-            card(p, t(14), t(64), this::timeoutDialog);
-            card(p, t(20), t(63), this::appearanceDialog);
+            card(
+                    p, t(13), t(49),
+                    this::brightnessDialog
+            );
+
+            card(
+                    p, t(14), "",
+                    this::timeoutDialog
+            );
+
+            card(
+                    p, t(20), t(63),
+                    this::appearanceDialog
+            );
+
         } else if (n == 2) {
-            card(p, t(15), batteryInfo(), () ->
-                    showInfoDialog(t(15), batteryInfo()));
+            card(
+                    p, t(15), batteryInfo(),
+                    () -> showInfoDialog(t(15), batteryInfo())
+            );
+
         } else if (n == 3) {
-            card(p, t(16), t(51), () ->
-                    showInfoDialog(t(16), deviceInfo()));
-            card(p, t(17), t(46), () ->
-                    openSettings(Settings.ACTION_BATTERY_SAVER_SETTINGS));
-            card(p, t(18), memoryInfo(), () ->
-                    showInfoDialog(t(18), memoryInfo()));
+            card(
+                    p, t(16), t(51),
+                    () -> showInfoDialog(t(16), deviceInfo())
+            );
+
+            card(
+                    p, t(17), t(46),
+                    () -> openSettings(Settings.ACTION_BATTERY_SAVER_SETTINGS)
+            );
+
+            card(
+                    p, t(18), memoryInfo(),
+                    () -> showInfoDialog(t(18), memoryInfo())
+            );
+
         } else if (n == 4) {
-            card(p, t(19), languageName(), this::languageDialog);
-            card(p, t(20), t(63), this::appearanceDialog);
+            card(
+                    p, t(19), languageName(),
+                    this::languageDialog
+            );
+
+            card(
+                    p, t(20), t(63),
+                    this::appearanceDialog
+            );
+
         } else {
-            card(p, t(21), deviceInfo(), () ->
-                    showInfoDialog(t(21), deviceInfo()));
+            card(
+                    p, t(21), deviceInfo(),
+                    () -> showInfoDialog(t(21), deviceInfo())
+            );
+
             card(p, t(22), t(23), null);
-            card(p, t(37), storageInfo(), () ->
-                    showInfoDialog(t(37), storageInfo()));
-            card(p, t(16), deviceInfo(), () ->
-                    showInfoDialog(t(16), deviceInfo()));
+
+            card(
+                    p, t(37), storageInfo(),
+                    () -> showInfoDialog(t(37), storageInfo())
+            );
+
+            card(
+                    p, t(16), deviceInfo(),
+                    () -> showInfoDialog(t(16), deviceInfo())
+            );
         }
 
         showPage(p);
@@ -250,23 +360,28 @@ public final class MainActivity extends Activity {
             new AlertDialog.Builder(this)
                     .setTitle(t(13))
                     .setMessage(t(47))
-                    .setPositiveButton(t(48), (d, w) -> {
-                        Intent i = new Intent(
+                    .setPositiveButton(t(48), (dialog, which) -> {
+                        Intent intent = new Intent(
                                 Settings.ACTION_MANAGE_WRITE_SETTINGS,
-                                Uri.parse("package:" + getPackageName()));
-                        startActivity(i);
+                                Uri.parse("package:" + getPackageName())
+                        );
+                        startActivity(intent);
                     })
                     .setNegativeButton(t(25), null)
                     .show();
+
             return;
         }
 
         int current = 128;
+
         try {
             current = Settings.System.getInt(
                     getContentResolver(),
-                    Settings.System.SCREEN_BRIGHTNESS);
-        } catch (Exception ignored) {}
+                    Settings.System.SCREEN_BRIGHTNESS
+            );
+        } catch (Exception ignored) {
+        }
 
         SeekBar seek = new SeekBar(this);
         seek.setMax(255);
@@ -279,12 +394,13 @@ public final class MainActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle(t(49))
                 .setView(box)
-                .setPositiveButton(t(50), (d, w) -> {
+                .setPositiveButton(t(50), (dialog, which) -> {
                     try {
                         Settings.System.putInt(
                                 getContentResolver(),
                                 Settings.System.SCREEN_BRIGHTNESS,
-                                seek.getProgress());
+                                seek.getProgress()
+                        );
                     } catch (Exception e) {
                         toast(t(45));
                     }
@@ -295,27 +411,44 @@ public final class MainActivity extends Activity {
 
     private void timeoutDialog() {
         String[] labels = {
-            t(65), t(66), t(67), t(68), t(69), t(70)
+                t(64),
+                t(65),
+                t(66),
+                t(67),
+                t(68),
+                t(69)
         };
+
         int[] values = {
-            15000, 30000, 60000, 120000, 300000, 600000
+                15000,
+                30000,
+                60000,
+                120000,
+                300000,
+                600000
         };
 
         new AlertDialog.Builder(this)
                 .setTitle(t(14))
-                .setItems(labels, (d, which) -> {
+                .setItems(labels, (dialog, which) -> {
                     if (!Settings.System.canWrite(this)) {
-                        Intent i = new Intent(
+                        Intent intent = new Intent(
                                 Settings.ACTION_MANAGE_WRITE_SETTINGS,
-                                Uri.parse("package:" + getPackageName()));
-                        startActivity(i);
+                                Uri.parse("package:" + getPackageName())
+                        );
+                        startActivity(intent);
                         return;
                     }
 
-                    Settings.System.putInt(
-                            getContentResolver(),
-                            Settings.System.SCREEN_OFF_TIMEOUT,
-                            values[which]);
+                    try {
+                        Settings.System.putInt(
+                                getContentResolver(),
+                                Settings.System.SCREEN_OFF_TIMEOUT,
+                                values[which]
+                        );
+                    } catch (Exception e) {
+                        toast(t(45));
+                    }
                 })
                 .setNegativeButton(t(25), null)
                 .show();
@@ -323,16 +456,23 @@ public final class MainActivity extends Activity {
 
     private void languageDialog() {
         String[] names = {
-            "Русский", "English", "简体中文", "Deutsch"
+                "Русский",
+                "English",
+                "简体中文",
+                "Deutsch"
         };
 
         new AlertDialog.Builder(this)
                 .setTitle(t(26))
-                .setSingleChoiceItems(names, lang, (d, which) -> {
+                .setSingleChoiceItems(names, lang, (dialog, which) -> {
                     lang = which;
-                    getPreferences(MODE_PRIVATE).edit()
-                            .putInt("language", lang).apply();
-                    d.dismiss();
+
+                    getPreferences(MODE_PRIVATE)
+                            .edit()
+                            .putInt("language", lang)
+                            .apply();
+
+                    dialog.dismiss();
                     showHome();
                 })
                 .setNegativeButton(t(25), null)
@@ -341,7 +481,10 @@ public final class MainActivity extends Activity {
 
     private String languageName() {
         return new String[]{
-            "Русский", "English", "简体中文", "Deutsch"
+                "Русский",
+                "English",
+                "简体中文",
+                "Deutsch"
         }[lang];
     }
 
@@ -351,7 +494,8 @@ public final class MainActivity extends Activity {
 
     private String deviceInfo() {
         String abi = Build.SUPPORTED_ABIS.length > 0
-                ? Build.SUPPORTED_ABIS[0] : t(43);
+                ? Build.SUPPORTED_ABIS[0]
+                : t(43);
 
         return t(27) + ": " + Build.MANUFACTURER + "\n" +
                 t(28) + ": " + Build.MODEL + "\n" +
@@ -366,14 +510,17 @@ public final class MainActivity extends Activity {
     }
 
     private String memoryInfo() {
-        android.app.ActivityManager.MemoryInfo mi =
+        android.app.ActivityManager.MemoryInfo info =
                 new android.app.ActivityManager.MemoryInfo();
 
-        ((android.app.ActivityManager)
-                getSystemService(ACTIVITY_SERVICE)).getMemoryInfo(mi);
+        android.app.ActivityManager manager =
+                (android.app.ActivityManager)
+                        getSystemService(ACTIVITY_SERVICE);
 
-        long total = mi.totalMem;
-        long free = mi.availMem;
+        manager.getMemoryInfo(info);
+
+        long total = info.totalMem;
+        long free = info.availMem;
 
         return t(38) + ": " + formatBytes(total) + "\n" +
                 t(39) + ": " + formatBytes(free) + "\n" +
@@ -381,11 +528,13 @@ public final class MainActivity extends Activity {
     }
 
     private String storageInfo() {
-        android.os.StatFs s =
-                new android.os.StatFs(getFilesDir().getAbsolutePath());
+        android.os.StatFs stat =
+                new android.os.StatFs(
+                        getFilesDir().getAbsolutePath()
+                );
 
-        long total = s.getTotalBytes();
-        long free = s.getAvailableBytes();
+        long total = stat.getTotalBytes();
+        long free = stat.getAvailableBytes();
 
         return t(38) + ": " + formatBytes(total) + "\n" +
                 t(39) + ": " + formatBytes(free) + "\n" +
@@ -393,57 +542,39 @@ public final class MainActivity extends Activity {
     }
 
     private String batteryInfo() {
-        Intent b = registerReceiver(
-                null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        Intent battery = registerReceiver(
+                null,
+                new IntentFilter(Intent.ACTION_BATTERY_CHANGED)
+        );
 
-        if (b == null) return t(43);
+        if (battery == null) {
+            return t(43);
+        }
 
-        int level = b.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
-        int scale = b.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
-        int temp = b.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -1);
-        int health = b.getIntExtra(BatteryManager.EXTRA_HEALTH, 0);
+        int level = battery.getIntExtra(
+                BatteryManager.EXTRA_LEVEL, -1
+        );
 
-        String status = health == BatteryManager.BATTERY_HEALTH_GOOD
-                ? t(70) : t(43);
+        int scale = battery.getIntExtra(
+                BatteryManager.EXTRA_SCALE, 100
+        );
+
+        int temperature = battery.getIntExtra(
+                BatteryManager.EXTRA_TEMPERATURE, -1
+        );
+
+        int health = battery.getIntExtra(
+                BatteryManager.EXTRA_HEALTH, 0
+        );
+
+        String status =
+                health == BatteryManager.BATTERY_HEALTH_GOOD
+                        ? t(70)
+                        : t(43);
 
         return t(41) + ": " +
                 (level >= 0
                         ? (level * 100 / Math.max(scale, 1)) + "%"
                         : t(43)) +
                 "\n" + t(42) + ": " +
-                (temp >= 0 ? (temp / 10.0) + " °C" : t(43)) +
-                "\n" + t(44) + ": " + status;
-    }
-
-    private String formatBytes(long bytes) {
-        if (bytes < 1024) return bytes + " B";
-        if (bytes < 1024L * 1024)
-            return String.format(Locale.US, "%.1f KB", bytes / 1024.0);
-        if (bytes < 1024L * 1024 * 1024)
-            return String.format(Locale.US, "%.1f MB",
-                    bytes / (1024.0 * 1024));
-        return String.format(Locale.US, "%.2f GB",
-                bytes / (1024.0 * 1024 * 1024));
-    }
-
-    @Override
-    public void onBackPressed() {
-        if (inSection) showHome();
-        else super.onBackPressed();
-    }
-
-    @Override
-    protected void onCreate(Bundle state) {
-        super.onCreate(state);
-
-        getWindow().setStatusBarColor(BG);
-        getWindow().setNavigationBarColor(BG);
-
-        lang = getPreferences(MODE_PRIVATE)
-                .getInt("language", 1);
-
-        if (lang < 0 || lang > 3) lang = 1;
-
-        showHome();
-    }
-}
+            
