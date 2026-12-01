@@ -586,4 +586,72 @@ public final class MainActivity extends Activity {
         );
 
         int temperature = battery.getIntExtra(
-                B
+                    private String batteryInfo() {
+        Intent battery = registerReceiver(
+                null,
+                new IntentFilter(Intent.ACTION_BATTERY_CHANGED)
+        );
+
+        if (battery == null) {
+            return t(44);
+        }
+
+        int level = battery.getIntExtra(
+                BatteryManager.EXTRA_LEVEL, -1
+        );
+
+        int scale = battery.getIntExtra(
+                BatteryManager.EXTRA_SCALE, 100
+        );
+
+        int temperature = battery.getIntExtra(
+                BatteryManager.EXTRA_TEMPERATURE, -1
+        );
+
+        int health = battery.getIntExtra(
+                BatteryManager.EXTRA_HEALTH, 0
+        );
+
+        String status =
+                health == BatteryManager.BATTERY_HEALTH_GOOD
+                        ? t(70)
+                        : t(44);
+
+        return t(41) + ": " +
+                (level >= 0
+                        ? (level * 100 / Math.max(scale, 1)) + "%"
+                        : t(44)) +
+                "\n" + t(42) + ": " +
+                (temperature >= 0
+                        ? String.format(
+                                Locale.US,
+                                "%.1f °C",
+                                temperature / 10.0
+                        )
+                        : t(44)) +
+                "\n" + t(43) + ": " + status;
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        lang = getPreferences(MODE_PRIVATE)
+                .getInt("language", 1);
+
+        if (lang < 0 || lang >= words.length) {
+            lang = 1;
+        }
+
+        showHome();
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (inSection) {
+            showHome();
+        } else {
+            super.onBackPressed();
+        }
+    }
+}
