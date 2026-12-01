@@ -564,7 +564,9 @@ public final class MainActivity extends Activity {
             unit = "GB";
         }
 
-        return String.format(Locale.US, "%.2f %s", value, unit);
+        return String.format(
+                Locale.US, "%.2f %s", value, unit
+        );
     }
 
     private String batteryInfo() {
@@ -586,29 +588,6 @@ public final class MainActivity extends Activity {
         );
 
         int temperature = battery.getIntExtra(
-                    private String batteryInfo() {
-        Intent battery = registerReceiver(
-                null,
-                new IntentFilter(Intent.ACTION_BATTERY_CHANGED)
-        );
-
-        if (battery == null) {
-            return t(44);
-        }
-
-        int level = battery.getIntExtra(
-                BatteryManager.EXTRA_LEVEL, -1
-        );
-
-        int scale = battery.getIntExtra(
-                BatteryManager.EXTRA_SCALE, 100
-        );
-
-        int temperature = battery.getIntExtra(
-                BatteryManager.EXTRA_TEMPERATURE, -1
-        );
-
-        int health = battery.getIntExtra(
                 BatteryManager.EXTRA_HEALTH, 0
         );
 
