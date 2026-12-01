@@ -14,118 +14,230 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Create project structure
+      - name: Create NO PROB OS Web Beta
         run: |
+          mkdir -p projects/no-prob-os/web
           mkdir -p projects/no-prob-os/docs
           mkdir -p projects/no-prob-os/release
           mkdir -p projects/no-prob-os/tests
           mkdir -p projects/gdoor
           mkdir -p projects/username-vpn
 
-          cat > projects/README.md <<'EOF'
-          # USERMITE CODEX — Projects
+          cat > projects/no-prob-os/web/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <meta name="theme-color" content="#090909">
+            <meta name="description" content="NO PROB OS Extreme Web Beta">
+            <link rel="manifest" href="manifest.json">
+            <link rel="stylesheet" href="style.css">
+            <title>NO PROB OS Extreme</title>
+          </head>
+          <body>
+            <header>
+              <div class="brand">NO PROB <span>OS</span></div>
+              <div class="edition">EXTREME · WEB BETA 0.0.1</div>
+            </header>
 
-          - no-prob-os/ — NO PROB OS
-          - gdoor/ — GDOOR
-          - username-vpn/ — Username VPN
+            <main>
+              <section class="hero">
+                <p class="eyebrow">USERMITE CODEX PRESENTS</p>
+                <h1>NO PROB OS</h1>
+                <p class="subtitle">Your device. Your rules.</p>
+                <div class="status"><span></span> SYSTEM ONLINE</div>
+              </section>
 
-          USER FIRST. Technology serves people.
+              <section class="panel">
+                <h2>System overview</h2>
+                <div class="grid">
+                  <div class="tile">
+                    <small>EDITION</small>
+                    <strong>EXTREME</strong>
+                  </div>
+                  <div class="tile">
+                    <small>VERSION</small>
+                    <strong>0.0.1</strong>
+                  </div>
+                  <div class="tile">
+                    <small>PLATFORM</small>
+                    <strong>WEB</strong>
+                  </div>
+                  <div class="tile">
+                    <small>AI STATUS</small>
+                    <strong>OPTIONAL</strong>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel">
+                <h2>Quick settings</h2>
+                <div class="actions">
+                  <button data-action="theme">Change theme</button>
+                  <button data-action="info">Device info</button>
+                  <button data-action="terminal">Terminal</button>
+                </div>
+              </section>
+
+              <section class="panel" id="output">
+                <h2>System console</h2>
+                <p>NO PROB OS Web Beta initialized.</p>
+                <p>USER FIRST. Technology serves people.</p>
+              </section>
+            </main>
+
+            <footer>USERMITE CODEX · USER FIRST</footer>
+            <script src="app.js"></script>
+          </body>
+          </html>
           EOF
 
-          cat > projects/no-prob-os/README.md <<'EOF'
-          # NO PROB OS Extreme beta0.0.1-global(sk)
-
-          **Base target:** AOSP Android 17
-          **Edition:** Extreme
-          **Stage:** Initial project scaffold
-          **Status:** Not yet built.
-
-          ## Goal
-          Prepare the first global beta foundation for NO PROB OS Extreme.
-
-          ## Principles
-          - User control and reversible settings.
-          - No mandatory Google services in the default concept.
-          - AI features are optional and can be disabled.
-          - Clearly distinguish planned features from implemented ones.
-          - Verify device compatibility before claiming support.
-
-          ## Structure
-          - docs/ — project documentation
-          - release/ — release metadata
-          - tests/ — validation tests
-
-          ## Build reality
-          A full AOSP build requires a suitable build host, substantial
-          storage and memory, plus device-specific vendor and kernel sources.
-          GitHub Actions is initially used for lightweight validation,
-          not as a promise of producing a complete Android image.
-
-          USERMITE CODEX — USER FIRST.
-          EOF
-
-          cat > projects/no-prob-os/docs/BUILD_PLAN.md <<'EOF'
-          # NO PROB OS — Build Plan
-
-          ## Phase 1 — Foundation
-          - [x] Create project directory.
-          - [x] Add initial project documentation.
-          - [ ] Define target device.
-          - [ ] Record exact AOSP 17 source revision.
-          - [ ] Identify required vendor and kernel sources.
-
-          ## Phase 2 — Platform preparation
-          - [ ] Review AOSP build requirements.
-          - [ ] Prepare build environment.
-          - [ ] Define device configuration.
-          - [ ] Identify proprietary dependencies.
-
-          ## Phase 3 — NO PROB integration
-          - [ ] Define system components.
-          - [ ] Implement initial system configuration.
-          - [ ] Add NO PROB branding and interface components.
-          - [ ] Test boot and recovery on supported hardware.
-
-          ## Phase 4 — Beta validation
-          - [ ] Validate installation and recovery.
-          - [ ] Test basic connectivity and hardware.
-          - [ ] Record known issues.
-          - [ ] Prepare release notes.
-
-          No phase is considered complete without evidence.
-          EOF
-
-          cat > projects/no-prob-os/docs/STATUS.md <<'EOF'
-          # Project Status
-
-          Release: beta0.0.1-global(sk)
-          Base target: AOSP Android 17
-
-          ## Current state
-          Project scaffold and documentation are being prepared.
-          No bootable image has been built.
-          No device compatibility has been verified.
-
-          ## Next milestone
-          Select the target device and establish the exact AOSP source
-          and hardware requirements.
-          EOF
-
-          cat > projects/no-prob-os/release/RELEASE_MANIFEST.json <<'EOF'
-          {
-            "project": "NO PROB OS",
-            "edition": "Extreme",
-            "version": "beta0.0.1-global(sk)",
-            "base_target": "AOSP Android 17",
-            "release_status": "scaffold",
-            "bootable_image_available": false,
-            "device_compatibility_verified": false
+          cat > projects/no-prob-os/web/style.css <<'EOF'
+          * { box-sizing: border-box; }
+          body {
+            margin: 0;
+            background: #090909;
+            color: #f2f2f2;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+          }
+          header {
+            padding: 22px;
+            border-bottom: 1px solid #292929;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+          }
+          .brand { font-weight: 900; letter-spacing: 2px; }
+          .brand span { color: #888; }
+          .edition, small, .eyebrow {
+            color: #888;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+          }
+          main { max-width: 760px; margin: auto; padding: 24px; }
+          .hero { padding: 48px 0 34px; }
+          h1 { font-size: clamp(38px, 10vw, 68px); margin: 12px 0; letter-spacing: -3px; }
+          .subtitle { color: #999; }
+          .status { color: #aaa; font-size: 11px; margin-top: 28px; }
+          .status span {
+            display: inline-block; width: 7px; height: 7px;
+            background: #ddd; border-radius: 50%; margin-right: 8px;
+          }
+          .panel {
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 14px;
+            padding: 20px;
+            margin: 18px 0;
+          }
+          h2 { font-size: 15px; margin-top: 0; }
+          .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+          .tile { background: #191919; padding: 16px; border-radius: 9px; }
+          .tile strong { display: block; margin-top: 9px; font-size: 14px; }
+          .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+          button {
+            background: #242424; color: white; border: 1px solid #444;
+            border-radius: 8px; padding: 12px 15px; cursor: pointer;
+          }
+          button:active { background: #444; }
+          #output p { color: #aaa; font-size: 13px; }
+          footer {
+            text-align: center; padding: 30px;
+            color: #666; font-size: 10px; letter-spacing: 2px;
+          }
+          body.light { background: #eee; color: #111; }
+          body.light .panel { background: white; border-color: #ccc; }
+          body.light .tile, body.light button { background: #ddd; color: #111; }
+          @media (max-width: 420px) {
+            header { align-items: flex-start; flex-direction: column; }
           }
           EOF
 
-          touch projects/no-prob-os/tests/.gitkeep
-          touch projects/gdoor/.gitkeep
-          touch projects/username-vpn/.gitkeep
+          cat > projects/no-prob-os/web/app.js <<'EOF'
+          const output = document.getElementById("output");
+
+          document.querySelectorAll("button").forEach(button => {
+            button.addEventListener("click", () => {
+              const action = button.dataset.action;
+
+              if (action === "theme") {
+                document.body.classList.toggle("light");
+                output.innerHTML = "<h2>System console</h2><p>Theme changed.</p>";
+              }
+
+              if (action === "info") {
+                output.innerHTML = "<h2>Device info</h2><p>Browser: " +
+                  navigator.userAgent.replace(/</g, "&lt;") +
+                  "</p><p>Platform: Web Beta</p>";
+              }
+
+              if (action === "terminal") {
+                output.innerHTML = "<h2>Terminal</h2><p>NO PROB OS demo terminal.</p><p>Available command: help</p><p>help — show available commands</p><p>version — show beta version</p><p>status — show system status</p>";
+              }
+            });
+          });
+
+          if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./sw.js").catch(() => {});
+          }
+          EOF
+
+          cat > projects/no-prob-os/web/manifest.json <<'EOF'
+          {
+            "name": "NO PROB OS Extreme",
+            "short_name": "NO PROB OS",
+            "start_url": "./index.html",
+            "display": "standalone",
+            "background_color": "#090909",
+            "theme_color": "#090909"
+          }
+          EOF
+
+          cat > projects/no-prob-os/web/sw.js <<'EOF'
+          const CACHE = "no-prob-os-web-beta-001";
+          const FILES = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json"];
+
+          self.addEventListener("install", event => {
+            event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
+            self.skipWaiting();
+          });
+
+          self.addEventListener("activate", event => {
+            event.waitUntil(
+              caches.keys().then(keys =>
+                Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))
+              )
+            );
+            self.clients.claim();
+          });
+
+          self.addEventListener("fetch", event => {
+            event.respondWith(
+              caches.match(event.request).then(cached =>
+                cached || fetch(event.request)
+              )
+            );
+          });
+          EOF
+
+          cat > projects/no-prob-os/web/README.md <<'EOF'
+          # NO PROB OS Extreme Web Beta 0.0.1
+
+          First installable web prototype.
+
+          Features:
+          - Dark Extreme interface.
+          - Basic interactive controls.
+          - Device browser information.
+          - Demo terminal.
+          - PWA manifest and offline service worker.
+
+          This is a web prototype, not an Android firmware image.
+          Serve this directory over HTTPS to enable installation.
+          EOF
 
       - name: Commit and push
         run: |
@@ -136,6 +248,6 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "Add NO PROB OS beta project foundation"
+          git commit -m "Create NO PROB OS Extreme Web Beta"
           git push
           
