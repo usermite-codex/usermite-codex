@@ -1,0 +1,9 @@
+{
+  "project": "NO PROB OS",
+  "edition": "Extreme",
+  "version": "beta0.0.1-global(sk)",
+  "base_target": "AOSP Android 17",
+  "release_status": "scaffold",
+  "bootable_image_available": false,
+  "device_compatibility_verified": false
+}
