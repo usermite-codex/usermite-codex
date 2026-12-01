@@ -587,9 +587,13 @@ public final class MainActivity extends Activity {
                 BatteryManager.EXTRA_SCALE, 100
         );
 
-        int temperature = battery.getIntExtra(
-                BatteryManager.EXTRA_HEALTH, 0
-        );
+       int temperature = battery.getIntExtra(
+        BatteryManager.EXTRA_TEMPERATURE, -1
+);
+
+int health = battery.getIntExtra(
+        BatteryManager.EXTRA_HEALTH, 0
+); 
 
         String status =
                 health == BatteryManager.BATTERY_HEALTH_GOOD
